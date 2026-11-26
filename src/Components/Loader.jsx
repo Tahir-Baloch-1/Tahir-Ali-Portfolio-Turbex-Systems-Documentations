@@ -2,81 +2,92 @@ import React, { useState, useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
 import gsap from "gsap";
 
+// Matrix style code lines
+const CODE_LINES = [
+  "import React from 'react';",
+  "const App = () => {",
+  "va useState(count, setCount, 0);",
+  "return ( <Turbex /> );",
+  "cue={handler}",
+  "export default App;",
+  "<Header />",
+  "async function fetchData() {",
+  "await api.getData();",
+  "}",
+];
+
 export default function Loader({ onLoadingComplete }) {
   const [progress, setProgress] = useState(0);
-  const [bootText, setBootText] = useState("Initializing System...");
+  const [isGlitching, setIsGlitching] = useState(false);
   const loaderRef = useRef(null);
-  const cubeRef = useRef(null);
-  const coreRef = useRef(null);
-
-  // Boot text sequence
-  const bootSequence = [
-    "Initializing System...",
-    "Loading Assets...",
-    "Compiling Turbex Core...",
-    "Establishing Connection...",
-    "Ready."
-  ];
+  const ring1Ref = useRef(null);
+  const ring2Ref = useRef(null);
+  const matrixRef = useRef(null);
 
   useEffect(() => {
-    // 1. 3D Cube Rotation
-    if (cubeRef.current) {
-      gsap.to(cubeRef.current, {
-        rotationX: 360,
-        rotationY: 360,
-        duration: 8,
-        repeat: -1,
-        ease: "none",
+    // 1. Rotating Rings
+    if (ring1Ref.current && ring2Ref.current) {
+      gsap.to(ring1Ref.current, { rotation: 360, duration: 3, repeat: -1, ease: "none" });
+      gsap.to(ring2Ref.current, { rotation: -360, duration: 5, repeat: -1, ease: "none" });
+    }
+
+    // 2. Matrix Rain Animation + CRT Jitter Effect
+    const columns = matrixRef.current?.children;
+    if (columns) {
+      Array.from(columns).forEach((col) => {
+        // A. Falling Animation (Matrix Rain)
+        gsap.fromTo(col,
+          { y: "-100%" },
+          {
+            y: "100%",
+            duration: gsap.utils.random(8, 15),
+            repeat: -1,
+            ease: "none",
+            delay: gsap.utils.random(0, 5),
+          }
+        );
+
+        // B. Horizontal Jitter (CRT Monitor Shake)
+        gsap.to(col, {
+          x: () => gsap.utils.random(-4, 4), // -4px se +4px tak left-right kaanpega
+          duration: 0.05, // Bohot tezi se (60fps jaisa feel)
+          repeat: -1,
+          ease: "rough({ strength: 2, points: 20, taper: 'none' })", // Rough ease se random jhatke aate hain
+        });
       });
     }
 
-    // 2. Core Pulsing Effect
-    if (coreRef.current) {
-      gsap.to(coreRef.current, {
-        scale: 1.5,
-        opacity: 0.5,
-        boxShadow: "0 0 40px 10px #38BDF8",
-        duration: 1,
-        repeat: -1,
-        yoyo: true,
-        ease: "power1.inOut",
-      });
-    }
-
-    // 3. Progress Logic
+    // 3. Progress Logic & Random Glitch
     let currentProgress = 0;
     const interval = setInterval(() => {
-      // Random speed for realistic feel
-      const increment = Math.floor(Math.random() * 5) + 2; 
+      const increment = Math.floor(Math.random() * 3) + 1;
       currentProgress += increment;
+
+      // Random Glitch Effect for Text
+      if (Math.random() > 0.8) {
+        setIsGlitching(true);
+        setTimeout(() => setIsGlitching(false), 150);
+      }
 
       if (currentProgress >= 100) {
         currentProgress = 100;
         clearInterval(interval);
-        setBootText("System Online.");
         
-        // 4. Exit Animation
+        // Exit Animation
         gsap.to(loaderRef.current, {
-          scale: 1.1,
           opacity: 0,
+          scale: 1.1,
+          filter: "blur(15px)",
           duration: 0.8,
-          delay: 0.5,
+          delay: 0.4,
           ease: "power3.inOut",
           onComplete: () => {
             if (onLoadingComplete) onLoadingComplete();
           }
         });
       }
-
       setProgress(currentProgress);
-
-      // Update boot text based on progress
-      if (currentProgress > 80) setBootText(bootSequence[4]);
-      else if (currentProgress > 50) setBootText(bootSequence[3]);
-      else if (currentProgress > 30) setBootText(bootSequence[2]);
-      else if (currentProgress > 10) setBootText(bootSequence[1]);
-
-    }, 120);
+    }, 80);
 
     return () => clearInterval(interval);
   }, [onLoadingComplete]);
@@ -94,141 +105,212 @@ export default function Loader({ onLoadingComplete }) {
         alignItems: "center",
         justifyContent: "center",
         overflow: "hidden",
-        perspective: "1000px", // 3D effect ke liye
-        backgroundImage: `radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.05) 0%, rgba(2, 9, 17, 0) 70%)`,
+        backgroundImage: `radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(2, 9, 17, 1) 80%)`,
       }}
     >
-      {/* Background Grid/Matrix Effect */}
+      {/* ================= MATRIX RAIN BACKGROUND (With Jitter) ================= */}
       <Box
+        ref={matrixRef}
         sx={{
           position: "absolute",
           inset: 0,
-          backgroundImage: `linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
-          opacity: 0.3,
-          transform: "rotateX(60deg) scale(2)",
-          transformOrigin: "center center",
-          animation: "gridMove 10s linear infinite",
-          "@keyframes gridMove": {
-            "0%": { backgroundPosition: "0 0" },
-            "100%": { backgroundPosition: "0 40px" }
-          }
+          display: "flex",
+          justifyContent: "space-around",
+          opacity: 0.15,
+          zIndex: 1,
+          pointerEvents: "none",
+          maskImage: "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)",
         }}
-      />
+      >
+        {/* 6 Columns of falling code */}
+        {[1, 2, 3, 4, 5, 6].map((col, idx) => (
+          <Box 
+            key={idx} 
+            sx={{ 
+              display: "flex", 
+              flexDirection: "column", 
+              gap: 2,
+              fontSize: { xs: "0.7rem", md: "0.9rem" },
+              fontFamily: "monospace",
+              color: "#38BDF8",
+              fontWeight: 700,
+              willChange: "transform", // Performance boost for animation
+            }}
+          >
+             {/* Repeat code lines to fill the column */}
+             {CODE_LINES.map((line, i) => (
+               <Typography key={i} sx={{ whiteSpace: "nowrap" }}>{line}</Typography>
+             ))}
+             {CODE_LINES.map((line, i) => (
+               <Typography key={i + 10} sx={{ whiteSpace: "nowrap", opacity: 0.5 }}>{line}</Typography>
+             ))}
+          </Box>
+        ))}
+      </Box>
 
-      {/* 3D Cube Container */}
+      {/* ================= CENTRAL HOLOGRAPHIC CORE ================= */}
       <Box
         sx={{
           position: "relative",
-          width: { xs: "150px", md: "200px" },
-          height: { xs: "150px", md: "200px" },
+          width: { xs: "260px", md: "320px" },
+          height: { xs: "260px", md: "320px" },
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          transformStyle: "preserve-3d",
-          mb: 6,
+          zIndex: 2,
         }}
       >
-        {/* The Rotating 3D Cube */}
+        {/* Outer Glow Ring */}
         <Box
-          ref={cubeRef}
-          sx={{
-            width: "100%",
-            height: "100%",
-            position: "relative",
-            transformStyle: "preserve-3d",
-          }}
-        >
-          {/* Cube Faces (Wireframes) */}
-          {[
-            { transform: "translateZ(75px)", bg: "rgba(56, 189, 248, 0.05)" }, // Front
-            { transform: "rotateY(180deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.05)" }, // Back
-            { transform: "rotateY(90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.08)" }, // Right
-            { transform: "rotateY(-90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.08)" }, // Left
-            { transform: "rotateX(90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.1)" }, // Top
-            { transform: "rotateX(-90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.1)" }, // Bottom
-          ].map((face, i) => (
-            <Box
-              key={i}
-              sx={{
-                position: "absolute",
-                width: "100%",
-                height: "100%",
-                border: "1.5px solid rgba(56, 189, 248, 0.4)",
-                bgcolor: face.bg,
-                backdropFilter: "blur(2px)",
-                ...face,
-              }}
-            />
-          ))}
-        </Box>
-
-        {/* Central Glowing Core */}
-        <Box
-          ref={coreRef}
+          ref={ring2Ref}
           sx={{
             position: "absolute",
-            width: "20px",
-            height: "20px",
+            width: "100%",
+            height: "100%",
             borderRadius: "50%",
-            bgcolor: "#38BDF8",
-            boxShadow: "0 0 20px 5px #38BDF8",
-            zIndex: 10,
+            border: "1px solid rgba(56, 189, 248, 0.2)",
+            boxShadow: "0 0 40px rgba(56, 189, 248, 0.1)",
           }}
         />
-      </Box>
 
-      {/* Text and Progress */}
-      <Box sx={{ textAlign: "center", zIndex: 10, position: "relative" }}>
-        
-        {/* Boot Text with typing effect */}
-        <Typography
+        {/* Inner Rotating Dashed Ring */}
+        <Box
+          ref={ring1Ref}
           sx={{
-            color: "#38BDF8",
-            fontSize: { xs: "0.9rem", md: "1.1rem" },
-            fontWeight: 600,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            mb: 2,
-            fontFamily: "monospace",
-            textShadow: "0 0 10px rgba(56, 189, 248, 0.5)",
+            position: "absolute",
+            width: "85%",
+            height: "85%",
+            borderRadius: "50%",
+            border: "2px dashed rgba(56, 189, 248, 0.4)",
           }}
-        >
-          {bootText}
-        </Typography>
+        />
 
-        {/* Progress Bar */}
+        {/* Center Glass Core */}
         <Box
           sx={{
-            width: { xs: "250px", md: "300px" },
-            height: "4px",
-            bgcolor: "rgba(56, 189, 248, 0.1)",
-            borderRadius: "2px",
+            width: "75%",
+            height: "75%",
+            borderRadius: "50%",
+            background: "rgba(3, 14, 28, 0.7)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(56, 189, 248, 0.3)",
+            boxShadow: "inset 0 0 40px rgba(56, 189, 248, 0.15), 0 0 30px rgba(0,0,0,0.8)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            position: "relative",
             overflow: "hidden",
-            mb: 1,
           }}
         >
+          {/* Scanning Line */}
           <Box
             sx={{
-              width: `${progress}%`,
-              height: "100%",
-              bgcolor: "#38BDF8",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "3px",
+              background: "linear-gradient(90deg, transparent, #38BDF8, transparent)",
+              animation: "scan 2.5s linear infinite",
               boxShadow: "0 0 10px #38BDF8",
-              transition: "width 0.2s ease-out",
+              "@keyframes scan": {
+                "0%": { top: "5%" },
+                "100%": { top: "95%" },
+              },
             }}
           />
-        </Box>
 
-        {/* Percentage */}
+          {/* Main Percentage with Glitch Effect */}
+          <Box sx={{ position: "relative" }}>
+            {/* Glitch Layers (Only visible when glitching) */}
+            {isGlitching && (
+              <>
+                <Typography
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    fontSize: { xs: "3rem", md: "4rem" },
+                    fontWeight: 900,
+                    color: "#F87171", // Red glitch
+                    fontFamily: "monospace",
+                    transform: "translate(-3px, 0)",
+                    opacity: 0.8,
+                  }}
+                >
+                  {progress}%
+                </Typography>
+                <Typography
+                  sx={{
+                    position: "absolute",
+                    inset: 0,
+                    fontSize: { xs: "3rem", md: "4rem" },
+                    fontWeight: 900,
+                    color: "#34D399", // Green glitch
+                    fontFamily: "monospace",
+                    transform: "translate(3px, 0)",
+                    opacity: 0.8,
+                  }}
+                >
+                  {progress}%
+                </Typography>
+              </>
+            )}
+            
+            {/* Main Text */}
+            <Typography
+              sx={{
+                fontSize: { xs: "3rem", md: "4rem" },
+                fontWeight: 900,
+                color: "#F8FAFC",
+                lineHeight: 1,
+                fontFamily: "monospace",
+                textShadow: "0 0 20px rgba(56, 189, 248, 0.6)",
+                zIndex: 1,
+                position: "relative",
+              }}
+            >
+              {progress}
+              <Box component="span" sx={{ fontSize: "1.2rem", color: "#38BDF8", ml: 0.5 }}>%</Box>
+            </Typography>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* ================= BOTTOM BRANDING ================= */}
+      <Box sx={{ mt: 6, textAlign: "center", zIndex: 2 }}>
         <Typography
           sx={{
-            color: "#64748B",
-            fontSize: "0.75rem",
-            fontFamily: "monospace",
-            letterSpacing: "0.1em",
+            fontSize: { xs: "1.8rem", md: "2.2rem" },
+            fontWeight: 900,
+            color: "#F8FAFC",
+            letterSpacing: "0.4em",
+            textTransform: "uppercase",
+            mb: 1.5,
+            textShadow: "0 0 15px rgba(255,255,255,0.2)",
           }}
         >
-          {progress}% // TAHIR_ALI_SYSTEM
+          Tahir <Box component="span" sx={{ color: "#38BDF8" }}>Ali</Box>
+        </Typography>
+        
+        {/* Loading Text with animated dots */}
+        <Typography
+          sx={{
+            color: "#94A3B8",
+            fontSize: "0.8rem",
+            fontFamily: "monospace",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 1,
+          }}
+        >
+          <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#38BDF8", animation: "pulse 0.8s infinite alternate" }} />
+          System Booting
+          <Box component="span" sx={{ animation: "blink 1.5s infinite", "@keyframes blink": { "0%, 100%": { opacity: 1 }, "50%": { opacity: 0 } } }}>...</Box>
         </Typography>
       </Box>
     </Box>

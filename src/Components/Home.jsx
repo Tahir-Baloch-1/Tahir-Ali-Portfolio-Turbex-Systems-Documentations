@@ -7,6 +7,7 @@ import SkillsSection from "../Components/SkillsSection";
 import Project from "../Components/Project";
 import TurbexLibrary from "../Components/TurbexLibrary";
 import Contact from "../Components/Contact";
+import Footer from "./Footer";
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
         <Box id="contact">
           <Contact />
         </Box>
+        <Footer />
       </Box>
     </Box>
   );
