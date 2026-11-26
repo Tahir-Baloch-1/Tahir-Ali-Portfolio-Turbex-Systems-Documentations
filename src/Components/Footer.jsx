@@ -1,7 +1,6 @@
 import React from "react";
 import { Box, Typography, Stack, Container, Divider } from "@mui/material";
 import { Link } from "react-router";
-// Icons import karein (agar aapke paas react-icons hai toh, ya MUI icons use karein)
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import TwitterIcon from "@mui/icons-material/Twitter";
@@ -10,6 +9,7 @@ import EmailIcon from "@mui/icons-material/Email";
 export default function Footer() {
   return (
     <Box
+      id="footer"
       component="footer"
       sx={{
         bgcolor: "#020911",
@@ -79,7 +79,12 @@ export default function Footer() {
             <Typography sx={{ color: "#F8FAFC", fontWeight: 700, mb: 2, letterSpacing: "0.05em" }}>
               Connect
             </Typography>
-            <Stack direction="row" spacing={2} justifyContent={{ xs: "center", md: "flex-start" }}>
+            {/* FIX: justifyContent ko sx ke andar dala */}
+            <Stack 
+              direction="row" 
+              spacing={2} 
+              sx={{ justifyContent: { xs: "center", md: "flex-start" } }}
+            >
               {[
                 { icon: <GitHubIcon />, link: "https://github.com/Tahir-Baloch-1" },
                 { icon: <LinkedInIcon />, link: "https://www.linkedin.com/in/tahir-ali-87b711383/" },

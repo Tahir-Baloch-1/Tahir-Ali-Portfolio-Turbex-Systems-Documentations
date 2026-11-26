@@ -21,15 +21,16 @@ import {
   Divider,
   useTheme,
   useMediaQuery,
+  IconButton,
 } from "@mui/material";
 import { Link } from "react-router";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CodeIcon from "@mui/icons-material/Code";
 import ExtensionIcon from "@mui/icons-material/Extension";
 import BoltIcon from "@mui/icons-material/Bolt";
 import AccountTreeIcon from "@mui/icons-material/AccountTree";
 import TerminalIcon from "@mui/icons-material/Terminal";
-import CodeCompareWindow from "../Components/CodeCompareWindow"; // PATH CHECK KAREIN
+import HomeIcon from "@mui/icons-material/Home";
+import CodeCompareWindow from "../Components/CodeCompareWindow";
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -75,43 +76,49 @@ export default function TurbexPage() {
 
   return (
     <Box sx={{ bgcolor: "#030712", minHeight: "100vh", color: "#F8FAFC" }}>
-      {/* Top Navbar */}
+      {/* ================= TOP NAVBAR ================= */}
       <Box sx={{ position: "sticky", top: 0, zIndex: 100, bgcolor: "rgba(3, 7, 18, 0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
         <Container maxWidth="lg">
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", py: 1.5 }}>
-            <Button component={Link} to="/" startIcon={<ArrowBackIcon />} sx={{ color: "#94A3B8", textTransform: "none", fontWeight: 600, "&:hover": { color: "#38BDF8" } }}>
-              Back
-            </Button>
-            <Typography sx={{ fontWeight: 700, fontSize: "1rem", letterSpacing: "-0.02em" }}>
-              Turbex <span style={{ color: "#38BDF8" }}>Docs</span>
+            <Typography sx={{ fontWeight: 800, fontSize: "1.2rem", letterSpacing: "-0.02em", color: "#F8FAFC" }}>
+              Turbex <Box component="span" sx={{ color: "#38BDF8" }}>Docs</Box>
             </Typography>
+            <Button 
+              component={Link} to="/" startIcon={<HomeIcon />} 
+              sx={{ color: "#94A3B8", textTransform: "none", fontWeight: 600, "&:hover": { color: "#38BDF8", bgcolor: "rgba(56,189,248,0.1)" }, display: { xs: "none", sm: "flex" } }}
+            >
+              Back to Portfolio
+            </Button>
+            <IconButton component={Link} to="/" sx={{ display: { xs: "flex", sm: "none" }, color: "#94A3B8" }}>
+              <HomeIcon />
+            </IconButton>
           </Box>
         </Container>
       </Box>
 
-      {/* Hero Section */}
-      <Box sx={{ pt: { xs: 8, md: 12 }, pb: { xs: 6, md: 8 }, px: 2, position: "relative", overflow: "hidden" }}>
+      {/* ================= HERO SECTION ================= */}
+      <Box id="overview" sx={{ pt: { xs: 8, md: 12 }, pb: { xs: 6, md: 8 }, px: 2, position: "relative", overflow: "hidden" }}>
         <Box sx={{ position: "absolute", top: "-20%", left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: "800px", height: "60%", background: "radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(3, 7, 18, 0) 70%)", zIndex: 0, pointerEvents: "none" }} />
         
         <Container maxWidth="md" sx={{ position: "relative", zIndex: 1, textAlign: "center" }}>
           <Chip label="v0.1.0 Beta" size="small" sx={{ bgcolor: "rgba(56, 189, 248, 0.1)", color: "#38BDF8", fontWeight: 600, mb: 3, border: "1px solid rgba(56, 189, 248, 0.3)" }} />
-          <Typography variant="h1" sx={{ fontSize: { xs: "2.5rem", sm: "3.5rem", md: "4.5rem" }, fontWeight: 800, letterSpacing: "-0.04em", mb: 2, lineHeight: 1.1 }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: "2rem", sm: "3.5rem", md: "4.5rem" }, fontWeight: 800, letterSpacing: "-0.04em", mb: 2, lineHeight: 1.1 }}>
             Build faster with <br />
             <Box component="span" sx={{ background: "linear-gradient(90deg, #38BDF8, #A855F7)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               Turbex Systems
             </Box>
           </Typography>
-          <Typography sx={{ color: "#94A3B8", fontSize: { xs: "1rem", md: "1.15rem" }, lineHeight: 1.7, maxWidth: "600px", mx: "auto", mb: 4 }}>
+          <Typography sx={{ color: "#94A3B8", fontSize: { xs: "0.95rem", md: "1.15rem" }, lineHeight: 1.7, maxWidth: "600px", mx: "auto", mb: 4 }}>
             The minimalist bundler and transpiler that eliminates React boilerplate. Zero-import state, context-aware events, and exact tag injection.
           </Typography>
         </Container>
       </Box>
 
-      {/* Main Layout: Sidebar + Content */}
+      {/* ================= MAIN LAYOUT ================= */}
       <Container maxWidth="lg" sx={{ pb: 10 }}>
-        <Grid container spacing={4}>
+        <Grid container spacing={{ xs: 0, md: 4 }}>
           
-          {/* Left Sidebar */}
+          {/* --- LEFT SIDEBAR (Desktop) --- */}
           {!isMobile && (
             <Grid md={3}>
               <Box sx={{ position: "sticky", top: "90px", pt: 2 }}>
@@ -140,12 +147,12 @@ export default function TurbexPage() {
             </Grid>
           )}
 
-          {/* Right Content */}
+          {/* --- RIGHT CONTENT --- */}
           <Grid xs={12} md={9}>
             
-            {/* Mobile Navigation Dropdown */}
+            {/* Mobile Navigation */}
             {isMobile && (
-              <Box sx={{ mb: 4, display: "flex", overflowX: "auto", gap: 1, pb: 1 }}>
+              <Box sx={{ mb: 4, display: "flex", overflowX: "auto", gap: 1, pb: 1, px: 2 }}>
                 {SECTIONS.map((section) => (
                   <Chip
                     key={section.id}
@@ -157,25 +164,26 @@ export default function TurbexPage() {
                       border: "1px solid",
                       borderColor: activeSection === section.id ? "#38BDF8" : "transparent",
                       fontWeight: 600,
+                      whiteSpace: "nowrap",
                     }}
                   />
                 ))}
               </Box>
             )}
 
-            {/* Innovations Section */}
-            <Box id="innovations" sx={{ mb: 10, scrollMarginTop: "100px" }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Signature Innovations</Typography>
+            {/* ================= INNOVATIONS (Fixed Grid Item) ================= */}
+            <Box id="innovations" sx={{ mb: 10, scrollMarginTop: "100px", px: { xs: 2, md: 0 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>Signature Innovations</Typography>
               <Typography sx={{ color: "#94A3B8", mb: 4 }}>Four core features that redefine the developer experience.</Typography>
               
-              <Grid container spacing={3}>
+              <Grid container spacing={2}>
                 {[
                   { icon: <BoltIcon sx={{ color: "#FACC15", fontSize: 28 }} />, title: "Zero-Import State", code: "va useState(val, setFn, init)", desc: "Declare reactive state using the va keyword. No manual hook imports needed." },
                   { icon: <ExtensionIcon sx={{ color: "#38BDF8", fontSize: 28 }} />, title: "Context Event Cue", code: "cue={handler}", desc: "An event attribute that adapts across click, input, and change automatically." },
                   { icon: <AccountTreeIcon sx={{ color: "#34D399", fontSize: 28 }} />, title: "Tag Injection", code: "<FileName/>", desc: "Registry-based resolution injects .tbx code exactly where the tag is placed." },
                   { icon: <CodeIcon sx={{ color: "#A855F7", fontSize: 28 }} />, title: "VS Code Support", code: "HoverProvider", desc: "Real-time hover cards, examples, and syntax support inside your editor." },
                 ].map((item, idx) => (
-                  <Grid xs={12} sm={6} key={idx}>
+                  <Grid xs={12} sm={6} key={idx}> {/* FIX: 'item' prop hataya */}
                     <Card sx={{ bgcolor: "#0B1120", border: "1px solid #1F2937", borderRadius: "12px", height: "100%", transition: "border-color 0.2s", "&:hover": { borderColor: "#38BDF8" } }}>
                       <CardContent sx={{ p: 3 }}>
                         <Box sx={{ mb: 2 }}>{item.icon}</Box>
@@ -191,26 +199,26 @@ export default function TurbexPage() {
               </Grid>
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10 }} />
+            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10, mx: { xs: 2, md: 0 } }} />
 
-            {/* Live Comparison Section */}
-            <Box id="comparison" sx={{ mb: 10, scrollMarginTop: "100px" }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Live Comparison</Typography>
+            {/* ================= LIVE COMPARISON ================= */}
+            <Box id="comparison" sx={{ mb: 10, scrollMarginTop: "100px", px: { xs: 2, md: 0 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>Live Comparison</Typography>
               <Typography sx={{ color: "#94A3B8", mb: 4 }}>See exactly how Turbex cuts down boilerplate compared to standard React.</Typography>
               <Box sx={{ borderRadius: "12px", overflow: "hidden", border: "1px solid #1F2937" }}>
                 <CodeCompareWindow />
               </Box>
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10 }} />
+            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10, mx: { xs: 2, md: 0 } }} />
 
-            {/* Compilation Mapping Section */}
-            <Box id="compilation" sx={{ mb: 10, scrollMarginTop: "100px" }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Compilation Mapping</Typography>
+            {/* ================= COMPILATION MAPPING ================= */}
+            <Box id="compilation" sx={{ mb: 10, scrollMarginTop: "100px", px: { xs: 2, md: 0 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>Compilation Mapping</Typography>
               <Typography sx={{ color: "#94A3B8", mb: 4 }}>How Turbex transpiles down to native JavaScript.</Typography>
               
-              <TableContainer component={Paper} sx={{ bgcolor: "#0B1120", borderRadius: "12px", border: "1px solid #1F2937", boxShadow: "none", overflow: "hidden" }}>
-                <Table sx={{ minWidth: 600 }}>
+              <TableContainer component={Paper} sx={{ bgcolor: "#0B1120", borderRadius: "12px", border: "1px solid #1F2937", boxShadow: "none", overflowX: "auto" }}>
+                <Table sx={{ minWidth: 500 }}>
                   <TableHead sx={{ bgcolor: "rgba(255,255,255,0.02)" }}>
                     <TableRow>
                       <TableCell sx={{ color: "#F8FAFC", fontWeight: 700, borderBottom: "1px solid #1F2937" }}>Feature</TableCell>
@@ -226,7 +234,7 @@ export default function TurbexPage() {
                       { f: "Tag Injection", t: "&lt;Card/&gt;", j: "Inject Card.tbx at position" },
                     ].map((row, idx) => (
                       <TableRow key={idx} sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
-                        <TableCell sx={{ color: "#E2E8F0", fontWeight: 500, borderBottom: "1px solid #1F2937" }}>{row.f}</TableCell>
+                        <TableCell sx={{ color: "#E2E8F0", fontWeight: 500, borderBottom: "1px solid #1F2937", whiteSpace: "nowrap" }}>{row.f}</TableCell>
                         <TableCell sx={{ color: "#38BDF8", fontFamily: "monospace", borderBottom: "1px solid #1F2937" }} dangerouslySetInnerHTML={{ __html: row.t }} />
                         <TableCell sx={{ color: "#94A3B8", fontFamily: "monospace", borderBottom: "1px solid #1F2937" }} dangerouslySetInnerHTML={{ __html: row.j }} />
                       </TableRow>
@@ -236,15 +244,15 @@ export default function TurbexPage() {
               </TableContainer>
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10 }} />
+            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10, mx: { xs: 2, md: 0 } }} />
 
-            {/* Mini Demos Section */}
-            <Box id="demos" sx={{ mb: 10, scrollMarginTop: "100px" }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Mini Walkthroughs</Typography>
+            {/* ================= MINI DEMOS ================= */}
+            <Box id="demos" sx={{ mb: 10, scrollMarginTop: "100px", px: { xs: 2, md: 0 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>Mini Walkthroughs</Typography>
               <Typography sx={{ color: "#94A3B8", mb: 4 }}>See Turbex in action with these quick examples.</Typography>
               
               <Box sx={{ bgcolor: "#0B1120", borderRadius: "12px", border: "1px solid #1F2937", overflow: "hidden" }}>
-                <Tabs value={tabValue} onChange={handleTabChange} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile sx={{ borderBottom: "1px solid #1F2937", bgcolor: "rgba(255,255,255,0.02)", "& .MuiTab-root": { color: "#94A3B8", fontWeight: 600, textTransform: "none", py: 2, fontSize: "0.9rem", minWidth: "auto", px: 3 }, "& .Mui-selected": { color: "#38BDF8 !important" }, "& .MuiTabs-indicator": { bgcolor: "#38BDF8" } }}>
+                <Tabs value={tabValue} onChange={handleTabChange} variant="scrollable" scrollButtons="auto" allowScrollButtonsMobile sx={{ borderBottom: "1px solid #1F2937", bgcolor: "rgba(255,255,255,0.02)", "& .MuiTab-root": { color: "#94A3B8", fontWeight: 600, textTransform: "none", py: 2, fontSize: "0.85rem", minWidth: "auto", px: 2 }, "& .Mui-selected": { color: "#38BDF8 !important" }, "& .MuiTabs-indicator": { bgcolor: "#38BDF8" } }}>
                   <Tab label="Counter" icon={<TerminalIcon fontSize="small" />} iconPosition="start" />
                   <Tab label="Input Greeter" icon={<TerminalIcon fontSize="small" />} iconPosition="start" />
                   <Tab label="Multi-File" icon={<TerminalIcon fontSize="small" />} iconPosition="start" />
@@ -252,10 +260,10 @@ export default function TurbexPage() {
                 
                 <Box sx={{ p: { xs: 2, md: 4 } }}>
                   {tabValue === 0 && (
-                    <Grid container spacing={4}>
-                      <Grid xs={12} md={6}>
+                    <Grid container spacing={3}>
+                      <Grid xs={12} sm={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Separate Handler</Typography>
-                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
+                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937", overflowX: "auto", minHeight: "160px" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
 {`va useState(count, setCount, 0);
 
@@ -267,9 +275,9 @@ va add = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid xs={12} md={6}>
+                      <Grid xs={12} sm={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Inline Arrow</Typography>
-                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
+                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937", overflowX: "auto", minHeight: "160px" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
 {`va useState(count, setCount, 0);
 
@@ -282,10 +290,10 @@ va add = () => {
                     </Grid>
                   )}
                   {tabValue === 1 && (
-                    <Grid container spacing={4}>
-                      <Grid xs={12} md={6}>
+                    <Grid container spacing={3}>
+                      <Grid xs={12} sm={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Input Binding</Typography>
-                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
+                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937", overflowX: "auto", minHeight: "120px" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
 {`va useState(user, setUser, "Guest");
 
@@ -294,18 +302,18 @@ va add = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
-                        <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.95rem" }}>
+                      <Grid xs={12} sm={6} sx={{ display: "flex", alignItems: "center" }}>
+                        <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.9rem" }}>
                           No more <code style={{ color: "#F87171", bgcolor: "rgba(248, 113, 113, 0.1)", px: 0.5, borderRadius: "4px" }}>e.target.value</code> wrappers. The <code style={{ color: "#38BDF8", bgcolor: "rgba(56, 189, 248, 0.1)", px: 0.5, borderRadius: "4px" }}>cue</code> attribute automatically extracts the input value and passes it directly to your setter function.
                         </Typography>
                       </Grid>
                     </Grid>
                   )}
                   {tabValue === 2 && (
-                    <Grid container spacing={4}>
-                      <Grid xs={12} md={6}>
+                    <Grid container spacing={3}>
+                      <Grid xs={12} sm={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Tag Injection</Typography>
-                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
+                        <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937", overflowX: "auto", minHeight: "160px" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
 {`// No imports needed
 va Dashboard = () => {
@@ -318,8 +326,8 @@ va Dashboard = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
-                        <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.95rem" }}>
+                      <Grid xs={12} sm={6} sx={{ display: "flex", alignItems: "center" }}>
+                        <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.9rem" }}>
                           Turbex uses a registry system. You don't need to write import statements. Just use <code style={{ color: "#38BDF8", bgcolor: "rgba(56, 189, 248, 0.1)", px: 0.5, borderRadius: "4px" }}>&lt;Navbar/&gt;</code> and the bundler will find and inject the component exactly at that position.
                         </Typography>
                       </Grid>
@@ -329,11 +337,11 @@ va Dashboard = () => {
               </Box>
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10 }} />
+            <Divider sx={{ borderColor: "rgba(255,255,255,0.08)", mb: 10, mx: { xs: 2, md: 0 } }} />
 
-            {/* Roadmap Section */}
-            <Box id="roadmap" sx={{ mb: 6, scrollMarginTop: "100px" }}>
-              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>Engineering Roadmap</Typography>
+            {/* ================= ROADMAP ================= */}
+            <Box id="roadmap" sx={{ mb: 6, scrollMarginTop: "100px", px: { xs: 2, md: 0 } }}>
+              <Typography variant="h4" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.5rem", md: "2rem" } }}>Engineering Roadmap</Typography>
               <Typography sx={{ color: "#94A3B8", mb: 4 }}>The journey to a zero-boilerplate ecosystem.</Typography>
               
               <Stack spacing={2}>

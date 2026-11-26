@@ -19,9 +19,7 @@ import { SiRedux, SiExpress, SiNuxt } from "react-icons/si";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Total 16 Skills: 8 Top Row + 8 Bottom Row
 const SKILLS = [
-  // Row 1 (8 items)
   { id: "html", name: "HTML5", color: "#F97316", icon: FaHtml5, row: 1 },
   { id: "css", name: "CSS3", color: "#38BDF8", icon: FaCss3Alt, row: 1 },
   { id: "js", name: "JavaScript", color: "#FACC15", icon: FaJs, row: 1 },
@@ -31,7 +29,6 @@ const SKILLS = [
   { id: "formik", name: "Formik", color: "#60A5FA", icon: TbForms, row: 1 },
   { id: "yup", name: "Yup", color: "#34D399", icon: TbShieldCheck, row: 1 },
   
-  // Row 2 (8 items)
   { id: "react", name: "React.js", color: "#38BDF8", icon: FaReact, row: 2 },
   { id: "git", name: "Git", color: "#F05032", icon: FaGitAlt, row: 2 },
   { id: "github", name: "GitHub", color: "#FFFFFF", icon: FaGithub, row: 2 },
@@ -53,7 +50,6 @@ export default function SkillsSection() {
   const [drawnIdx, setDrawnIdx] = useState(null);
   const [hoveredIdx, setHoveredIdx] = useState(null);
 
-  // Wires calculate karna
   const measureWires = () => {
     const wrapper = wrapperRef.current;
     const badge = badgeRef.current;
@@ -94,8 +90,10 @@ export default function SkillsSection() {
     };
   }, []);
 
-  // Border Light Animation
   useEffect(() => {
+    // FIX: Check if ref exists before starting GSAP
+    if (!sectionRef.current) return;
+
     const ctx = gsap.context(() => {
       cardPathRefs.current.forEach((pathEl, idx) => {
         if (!pathEl) return;
@@ -245,7 +243,7 @@ export default function SkillsSection() {
 
         <Box sx={{ height: { xs: 60, md: 100 } }} />
 
-        {/* Skills Grid - 2 Rows, 8 items each */}
+        {/* Skills Grid - FIXED ALIGNMENT */}
         <Box
           sx={{
             position: "relative",
@@ -256,12 +254,8 @@ export default function SkillsSection() {
             gap: 3,
             alignItems: "start",
             justifyItems: "center",
-            "@media (max-width: 900px)": {
-              gridTemplateColumns: "repeat(4, 1fr)",
-            },
-            "@media (max-width: 600px)": {
-              gridTemplateColumns: "repeat(3, 1fr)",
-            },
+            "@media (max-width: 900px)": { gridTemplateColumns: "repeat(4, 1fr)" },
+            "@media (max-width: 600px)": { gridTemplateColumns: "repeat(3, 1fr)" },
           }}
         >
           {SKILLS.map((skill, idx) => {
@@ -276,8 +270,10 @@ export default function SkillsSection() {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
+                  justifyContent: "flex-start",
                   gap: 1.5,
-                  mt: isRow2 ? 6 : 0,
+                  mt: isRow2 ? { xs: 4, md: 6 } : 0,
+                  minHeight: { xs: "120px", md: "140px" }, 
                 }}
               >
                 <Box
@@ -300,9 +296,7 @@ export default function SkillsSection() {
                     "&:hover": { borderColor: skill.color },
                   }}
                 >
-                  <svg
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", borderRadius: "16px", overflow: "hidden" }}
-                  >
+                  <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", borderRadius: "16px", overflow: "hidden" }}>
                     <path
                       ref={(el) => (cardPathRefs.current[idx] = el)}
                       fill="none"
@@ -314,15 +308,7 @@ export default function SkillsSection() {
                     />
                   </svg>
 
-                  <Box
-                    sx={{
-                      color: skill.color,
-                      fontSize: { xs: "2.2rem", sm: "2.5rem", md: "2.8rem" },
-                      display: "flex",
-                      zIndex: 2,
-                      filter: isDrawn || hoveredIdx === idx ? `drop-shadow(0 0 10px ${skill.color})` : "none",
-                    }}
-                  >
+                  <Box sx={{ color: skill.color, fontSize: { xs: "2.2rem", sm: "2.5rem", md: "2.8rem" }, display: "flex", zIndex: 2, filter: isDrawn || hoveredIdx === idx ? `drop-shadow(0 0 10px ${skill.color})` : "none" }}>
                     <IconComponent />
                   </Box>
                 </Box>
@@ -332,6 +318,8 @@ export default function SkillsSection() {
                     fontSize: { xs: "0.75rem", md: "0.85rem" },
                     fontWeight: 600,
                     color: isDrawn || hoveredIdx === idx ? skill.color : "#94A3B8",
+                    textAlign: "center",
+                    lineHeight: 1.2,
                   }}
                 >
                   {skill.name}

@@ -75,6 +75,9 @@ export default function AboutSection() {
     HIGHLIGHTS.find((item) => item.id === selectedId) || null;
 
   useEffect(() => {
+    // FIX: Check if ref exists before starting GSAP
+    if (!sectionRef.current) return;
+
     const ctx = gsap.context(() => {
       gsap.from(".about-reveal", {
         y: 20,
@@ -106,7 +109,14 @@ export default function AboutSection() {
       };
     }, sectionRef);
 
-    return () => ctx.revert();
+    // FIX: Check before reverting to prevent Invalid Scope error
+    return () => {
+      if (sectionRef.current) {
+        ctx.revert();
+      } else {
+        ctx.kill(); // Sirf tweens ko kill karo, DOM scope ko chhedne ki zaroorat nahi
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -145,7 +155,6 @@ export default function AboutSection() {
       <Stack
         direction={{ xs: "column", md: "row" }}
         spacing={{ xs: 6, md: 7 }}
-        // FIX: alignItems aur justifyContent ko sx ke andar dala
         sx={{
           maxWidth: "1220px",
           width: "100%",
@@ -343,7 +352,7 @@ export default function AboutSection() {
               bgcolor: activePoint
                 ? "rgba(56, 189, 248, 0.07)"
                 : "rgba(56, 189, 248, 0.02)",
-              border: "1px solid", // Complete border style
+              border: "1px solid",
               borderColor: activePoint
                 ? "rgba(56, 189, 248, 0.55)"
                 : "rgba(56, 189, 248, 0.18)",
@@ -357,7 +366,6 @@ export default function AboutSection() {
               <>
                 <Stack
                   direction="row"
-                  // FIX: alignItems aur justifyContent ko sx ke andar dala
                   sx={{
                     mb: 0.7,
                     alignItems: "center",
@@ -404,7 +412,8 @@ export default function AboutSection() {
           <Box className="about-reveal">
             <Button
               component={Link}
-              to="/Turbex-library"
+              to="/TurbexSystems"
+              onClick={() => window.scrollTo(0, 0)}
               variant="contained"
               sx={{
                 bgcolor: "#38BDF8",

@@ -14,7 +14,7 @@ export default function Home() {
     <Box sx={{ bgcolor: "#020911", color: "#F8FAFC", minHeight: "100vh" }}>
       <Navbar />
 
-      <Box component="main">
+      <Box component="main" sx={{pt: "76px"}}>
         <Box id="home">
           <HeroSection />
         </Box>

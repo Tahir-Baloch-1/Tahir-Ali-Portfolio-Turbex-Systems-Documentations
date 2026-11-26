@@ -57,23 +57,24 @@ export default function HeroBanner() {
   return (
     <Box
       ref={containerRef}
-      sx={{
-        position: "relative",
-        minHeight: { xs: "calc(100vh - 68px)", md: "calc(100vh - 78px)" },
-        width: "100%",
-        bgcolor: "#020911",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        px: 2,
-        py: { xs: 6, md: 8 },
-        overflow: "hidden",
-        backgroundImage: `
-          radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(2, 9, 17, 0) 62%)
-        `,
-      }}
+  sx={{
+    position: "relative",
+    // FIX: Height ko adjust karein taaki scroll na ho
+    minHeight: { xs: "calc(100vh - 76px)", md: "calc(100vh - 76px)" },
+    width: "100%",
+    bgcolor: "#020911",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    textAlign: "center",
+    px: 2,
+    py: { xs: 6, md: 8 },
+    overflow: "hidden",
+    backgroundImage: `
+      radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16) 0%, rgba(2, 9, 17, 0) 62%)
+    `,
+  }}
     >
       {/* Background Dot-Matrix Pattern */}
       <Box
@@ -227,7 +228,8 @@ export default function HeroBanner() {
 
           <Button
             component={Link}
-            to="/Turbex-library"
+            to="/TurbexSystems"
+            onClick={() => window.scrollTo(0, 0)}
             variant="outlined"
             sx={{
               color: "#F8FAFC",
