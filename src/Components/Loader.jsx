@@ -1,131 +1,236 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Box, Typography } from "@mui/material";
+import gsap from "gsap";
 
 export default function Loader({ onLoadingComplete }) {
   const [progress, setProgress] = useState(0);
+  const [bootText, setBootText] = useState("Initializing System...");
+  const loaderRef = useRef(null);
+  const cubeRef = useRef(null);
+  const coreRef = useRef(null);
+
+  // Boot text sequence
+  const bootSequence = [
+    "Initializing System...",
+    "Loading Assets...",
+    "Compiling Turbex Core...",
+    "Establishing Connection...",
+    "Ready."
+  ];
 
   useEffect(() => {
-    // Loader ki speed yahan control hoti hai (30ms = smooth)
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          // Jab 100% ho jaye, toh thoda ruk kar main page show karein
-          setTimeout(() => {
-            if (onLoadingComplete) onLoadingComplete();
-          }, 600); 
-          return 100;
-        }
-        // Random speed taaki natural lage (kabhi tez, kabhi slow)
-        return prev + Math.floor(Math.random() * 8) + 2; 
+    // 1. 3D Cube Rotation
+    if (cubeRef.current) {
+      gsap.to(cubeRef.current, {
+        rotationX: 360,
+        rotationY: 360,
+        duration: 8,
+        repeat: -1,
+        ease: "none",
       });
-    }, 40);
+    }
+
+    // 2. Core Pulsing Effect
+    if (coreRef.current) {
+      gsap.to(coreRef.current, {
+        scale: 1.5,
+        opacity: 0.5,
+        boxShadow: "0 0 40px 10px #38BDF8",
+        duration: 1,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut",
+      });
+    }
+
+    // 3. Progress Logic
+    let currentProgress = 0;
+    const interval = setInterval(() => {
+      // Random speed for realistic feel
+      const increment = Math.floor(Math.random() * 5) + 2; 
+      currentProgress += increment;
+
+      if (currentProgress >= 100) {
+        currentProgress = 100;
+        clearInterval(interval);
+        setBootText("System Online.");
+        
+        // 4. Exit Animation
+        gsap.to(loaderRef.current, {
+          scale: 1.1,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.5,
+          ease: "power3.inOut",
+          onComplete: () => {
+            if (onLoadingComplete) onLoadingComplete();
+          }
+        });
+      }
+
+      setProgress(currentProgress);
+
+      // Update boot text based on progress
+      if (currentProgress > 80) setBootText(bootSequence[4]);
+      else if (currentProgress > 50) setBootText(bootSequence[3]);
+      else if (currentProgress > 30) setBootText(bootSequence[2]);
+      else if (currentProgress > 10) setBootText(bootSequence[1]);
+
+    }, 120);
 
     return () => clearInterval(interval);
   }, [onLoadingComplete]);
 
   return (
     <Box
+      ref={loaderRef}
       sx={{
         position: "fixed",
         inset: 0,
-        bgcolor: "#020911", // Aapki site ka background color
-        color: "#F8FAFC",
+        bgcolor: "#020911",
+        zIndex: 9999,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        zIndex: 9999,
         overflow: "hidden",
-        // Background par ek subtle glow
-        backgroundImage: `radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1) 0%, rgba(2, 9, 17, 0) 60%)`,
+        perspective: "1000px", // 3D effect ke liye
+        backgroundImage: `radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.05) 0%, rgba(2, 9, 17, 0) 70%)`,
       }}
     >
-      {/* Glowing Circular Progress */}
-      <Box sx={{ position: "relative", display: "inline-flex", mb: 4 }}>
-        {/* Background Circle */}
-        <Box
-          component="svg"
-          sx={{ width: { xs: 120, md: 160 }, height: { xs: 120, md: 160 }, transform: "rotate(-90deg)" }}
-        >
-          <circle
-            cx="50%"
-            cy="50%"
-            r="45%"
-            fill="none"
-            stroke="rgba(56, 189, 248, 0.1)"
-            strokeWidth="4"
-          />
-          {/* Progress Circle */}
-          <circle
-            cx="50%"
-            cy="50%"
-            r="45%"
-            fill="none"
-            stroke="#38BDF8"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeDasharray="283" // 2 * pi * r (approx)
-            strokeDashoffset={283 - (283 * progress) / 100}
-            style={{
-              transition: "stroke-dashoffset 0.1s linear",
-              filter: "drop-shadow(0 0 8px rgba(56, 189, 248, 0.8))",
-            }}
-          />
-        </Box>
+      {/* Background Grid/Matrix Effect */}
+      <Box
+        sx={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px)`,
+          backgroundSize: "40px 40px",
+          opacity: 0.3,
+          transform: "rotateX(60deg) scale(2)",
+          transformOrigin: "center center",
+          animation: "gridMove 10s linear infinite",
+          "@keyframes gridMove": {
+            "0%": { backgroundPosition: "0 0" },
+            "100%": { backgroundPosition: "0 40px" }
+          }
+        }}
+      />
 
-        {/* Percentage Text in Center */}
+      {/* 3D Cube Container */}
+      <Box
+        sx={{
+          position: "relative",
+          width: { xs: "150px", md: "200px" },
+          height: { xs: "150px", md: "200px" },
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          transformStyle: "preserve-3d",
+          mb: 6,
+        }}
+      >
+        {/* The Rotating 3D Cube */}
         <Box
+          ref={cubeRef}
           sx={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            width: "100%",
+            height: "100%",
+            position: "relative",
+            transformStyle: "preserve-3d",
           }}
         >
-          <Typography
-            sx={{
-              fontSize: { xs: "1.5rem", md: "2rem" },
-              fontWeight: 800,
-              color: "#38BDF8",
-              letterSpacing: "-0.05em",
-            }}
-          >
-            {progress}%
-          </Typography>
+          {/* Cube Faces (Wireframes) */}
+          {[
+            { transform: "translateZ(75px)", bg: "rgba(56, 189, 248, 0.05)" }, // Front
+            { transform: "rotateY(180deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.05)" }, // Back
+            { transform: "rotateY(90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.08)" }, // Right
+            { transform: "rotateY(-90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.08)" }, // Left
+            { transform: "rotateX(90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.1)" }, // Top
+            { transform: "rotateX(-90deg) translateZ(75px)", bg: "rgba(56, 189, 248, 0.1)" }, // Bottom
+          ].map((face, i) => (
+            <Box
+              key={i}
+              sx={{
+                position: "absolute",
+                width: "100%",
+                height: "100%",
+                border: "1.5px solid rgba(56, 189, 248, 0.4)",
+                bgcolor: face.bg,
+                backdropFilter: "blur(2px)",
+                ...face,
+              }}
+            />
+          ))}
         </Box>
+
+        {/* Central Glowing Core */}
+        <Box
+          ref={coreRef}
+          sx={{
+            position: "absolute",
+            width: "20px",
+            height: "20px",
+            borderRadius: "50%",
+            bgcolor: "#38BDF8",
+            boxShadow: "0 0 20px 5px #38BDF8",
+            zIndex: 10,
+          }}
+        />
       </Box>
 
-      {/* Brand Name */}
-      <Typography
-        sx={{
-          fontSize: { xs: "1.2rem", md: "1.5rem" },
-          fontWeight: 800,
-          letterSpacing: "0.2em",
-          textTransform: "uppercase",
-          mb: 1,
-        }}
-      >
-        Tahir <Box component="span" sx={{ color: "#38BDF8" }}>Ali</Box>
-      </Typography>
+      {/* Text and Progress */}
+      <Box sx={{ textAlign: "center", zIndex: 10, position: "relative" }}>
+        
+        {/* Boot Text with typing effect */}
+        <Typography
+          sx={{
+            color: "#38BDF8",
+            fontSize: { xs: "0.9rem", md: "1.1rem" },
+            fontWeight: 600,
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            mb: 2,
+            fontFamily: "monospace",
+            textShadow: "0 0 10px rgba(56, 189, 248, 0.5)",
+          }}
+        >
+          {bootText}
+        </Typography>
 
-      {/* Subtext */}
-      <Typography
-        sx={{
-          color: "#64748B",
-          fontSize: "0.75rem",
-          letterSpacing: "0.15em",
-          textTransform: "uppercase",
-          animation: "pulse 1.5s ease-in-out infinite",
-          "@keyframes pulse": {
-            "0%, 100%": { opacity: 0.5 },
-            "50%": { opacity: 1 },
-          },
-        }}
-      >
-        Loading Portfolio...
-      </Typography>
+        {/* Progress Bar */}
+        <Box
+          sx={{
+            width: { xs: "250px", md: "300px" },
+            height: "4px",
+            bgcolor: "rgba(56, 189, 248, 0.1)",
+            borderRadius: "2px",
+            overflow: "hidden",
+            mb: 1,
+          }}
+        >
+          <Box
+            sx={{
+              width: `${progress}%`,
+              height: "100%",
+              bgcolor: "#38BDF8",
+              boxShadow: "0 0 10px #38BDF8",
+              transition: "width 0.2s ease-out",
+            }}
+          />
+        </Box>
+
+        {/* Percentage */}
+        <Typography
+          sx={{
+            color: "#64748B",
+            fontSize: "0.75rem",
+            fontFamily: "monospace",
+            letterSpacing: "0.1em",
+          }}
+        >
+          {progress}% // TAHIR_ALI_SYSTEM
+        </Typography>
+      </Box>
     </Box>
   );
 }
