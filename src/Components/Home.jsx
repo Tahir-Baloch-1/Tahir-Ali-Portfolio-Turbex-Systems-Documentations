@@ -8,7 +8,7 @@ import Project from "../Components/Project";
 import TurbexLibrary from "../Components/TurbexLibrary";
 import Contact from "../Components/Contact";
 
-export default function HomePage() {
+export default function Home() {
   return (
     <Box sx={{ bgcolor: "#020911", color: "#F8FAFC", minHeight: "100vh" }}>
       <Navbar />
