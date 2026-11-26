@@ -18,5 +18,5 @@ Personal developer portfolio of **Tahir Ali** combined with the official documen
 ## Local Setup
 
 ```bash
-pnpm install
-pnpm run dev
+npm install
+npm run dev
