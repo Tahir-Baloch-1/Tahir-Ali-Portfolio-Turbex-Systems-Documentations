@@ -29,7 +29,7 @@ import ExtensionIcon from "@mui/icons-material/Extension";
 import BoltIcon from "@mui/icons-material/Bolt";
 import AccountTreeIcon from "@mui/icons-material/AccountTree";
 import TerminalIcon from "@mui/icons-material/Terminal";
-import CodeCompareWindow from "../components/CodeCompareWindow"; // Path check kar lein
+import CodeCompareWindow from "../Components/CodeCompareWindow"; // PATH CHECK KAREIN
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -113,7 +113,7 @@ export default function TurbexPage() {
           
           {/* Left Sidebar */}
           {!isMobile && (
-            <Grid item md={3}>
+            <Grid md={3}>
               <Box sx={{ position: "sticky", top: "90px", pt: 2 }}>
                 <Typography sx={{ fontSize: "0.75rem", fontWeight: 700, color: "#64748B", letterSpacing: "0.1em", textTransform: "uppercase", mb: 2, px: 2 }}>
                   On this page
@@ -141,7 +141,7 @@ export default function TurbexPage() {
           )}
 
           {/* Right Content */}
-          <Grid item xs={12} md={9}>
+          <Grid xs={12} md={9}>
             
             {/* Mobile Navigation Dropdown */}
             {isMobile && (
@@ -175,7 +175,7 @@ export default function TurbexPage() {
                   { icon: <AccountTreeIcon sx={{ color: "#34D399", fontSize: 28 }} />, title: "Tag Injection", code: "<FileName/>", desc: "Registry-based resolution injects .tbx code exactly where the tag is placed." },
                   { icon: <CodeIcon sx={{ color: "#A855F7", fontSize: 28 }} />, title: "VS Code Support", code: "HoverProvider", desc: "Real-time hover cards, examples, and syntax support inside your editor." },
                 ].map((item, idx) => (
-                  <Grid item xs={12} sm={6} key={idx}>
+                  <Grid xs={12} sm={6} key={idx}>
                     <Card sx={{ bgcolor: "#0B1120", border: "1px solid #1F2937", borderRadius: "12px", height: "100%", transition: "border-color 0.2s", "&:hover": { borderColor: "#38BDF8" } }}>
                       <CardContent sx={{ p: 3 }}>
                         <Box sx={{ mb: 2 }}>{item.icon}</Box>
@@ -253,7 +253,7 @@ export default function TurbexPage() {
                 <Box sx={{ p: { xs: 2, md: 4 } }}>
                   {tabValue === 0 && (
                     <Grid container spacing={4}>
-                      <Grid item xs={12} md={6}>
+                      <Grid xs={12} md={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Separate Handler</Typography>
                         <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
@@ -267,7 +267,7 @@ va add = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid xs={12} md={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Inline Arrow</Typography>
                         <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
@@ -283,7 +283,7 @@ va add = () => {
                   )}
                   {tabValue === 1 && (
                     <Grid container spacing={4}>
-                      <Grid item xs={12} md={6}>
+                      <Grid xs={12} md={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Input Binding</Typography>
                         <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
@@ -294,7 +294,7 @@ va add = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid item xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
+                      <Grid xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
                         <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.95rem" }}>
                           No more <code style={{ color: "#F87171", bgcolor: "rgba(248, 113, 113, 0.1)", px: 0.5, borderRadius: "4px" }}>e.target.value</code> wrappers. The <code style={{ color: "#38BDF8", bgcolor: "rgba(56, 189, 248, 0.1)", px: 0.5, borderRadius: "4px" }}>cue</code> attribute automatically extracts the input value and passes it directly to your setter function.
                         </Typography>
@@ -303,7 +303,7 @@ va add = () => {
                   )}
                   {tabValue === 2 && (
                     <Grid container spacing={4}>
-                      <Grid item xs={12} md={6}>
+                      <Grid xs={12} md={6}>
                         <Typography sx={{ color: "#F8FAFC", mb: 1.5, fontWeight: 600, fontSize: "0.9rem" }}>Tag Injection</Typography>
                         <Box sx={{ bgcolor: "#030712", borderRadius: "8px", p: 2, border: "1px solid #1F2937" }}>
                           <pre style={{ margin: 0, color: "#E2E8F0", fontFamily: "monospace", fontSize: "0.85rem", lineHeight: 1.6 }}>
@@ -318,7 +318,7 @@ va Dashboard = () => {
                           </pre>
                         </Box>
                       </Grid>
-                      <Grid item xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
+                      <Grid xs={12} md={6} sx={{ display: "flex", alignItems: "center" }}>
                         <Typography sx={{ color: "#94A3B8", lineHeight: 1.7, fontSize: "0.95rem" }}>
                           Turbex uses a registry system. You don't need to write import statements. Just use <code style={{ color: "#38BDF8", bgcolor: "rgba(56, 189, 248, 0.1)", px: 0.5, borderRadius: "4px" }}>&lt;Navbar/&gt;</code> and the bundler will find and inject the component exactly at that position.
                         </Typography>

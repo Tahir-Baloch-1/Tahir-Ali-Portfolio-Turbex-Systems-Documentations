@@ -27,25 +27,34 @@ const CopyButton = ({ text }) => {
 
 const CodeWindow = ({ title, filename, language, code, accentColor, isTurbex }) => (
   <Box sx={{ bgcolor: "#1E1E1E", borderRadius: "12px", border: "1px solid #333", overflow: "hidden", boxShadow: isTurbex ? `0 15px 40px ${accentColor}33` : "0 10px 30px rgba(0,0,0,0.5)" }}>
+    
+    {/* Header Bar */}
     <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.2, bgcolor: "#252526", borderBottom: "1px solid #1E1E1E" }}>
-      <Stack direction="row" alignItems="center" gap={1.5}>
-        <Stack direction="row" gap={0.7}>
+      {/* FIX: Stack props moved to sx */}
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1.5 }}>
+        <Stack direction="row" sx={{ gap: 0.7 }}>
           <Box sx={{ width: 12, height: 12, borderRadius: "50%", bgcolor: "#FF5F56" }} />
           <Box sx={{ width: 12, height: 12, borderRadius: "50%", bgcolor: "#FFBD2E" }} />
           <Box sx={{ width: 12, height: 12, borderRadius: "50%", bgcolor: "#27C93F" }} />
         </Stack>
         <Typography sx={{ color: "#CCCCCC", fontSize: "0.8rem", fontWeight: 500 }}>{title}</Typography>
       </Stack>
-      <Stack direction="row" alignItems="center" gap={1}>
+      
+      {/* FIX: Stack props moved to sx */}
+      <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
         <Typography sx={{ color: "#64748B", fontSize: "0.7rem", fontFamily: "monospace" }}>{filename}</Typography>
         <CopyButton text={code} />
       </Stack>
     </Box>
+
+    {/* Code Area */}
     <Box sx={{ position: "relative", maxHeight: "420px", overflowY: "auto" }}>
       <SyntaxHighlighter language={language} style={vscDarkPlus} customStyle={{ margin: 0, padding: "1.5rem", background: "#1E1E1E", fontSize: "0.85rem", lineHeight: 1.7 }} showLineNumbers lineNumberStyle={{ color: "#4B5563", minWidth: "2.5em", paddingRight: "1em" }}>
         {code}
       </SyntaxHighlighter>
     </Box>
+
+    {/* Footer Bar */}
     <Box sx={{ px: 2, py: 0.8, bgcolor: "#007ACC", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
       <Typography sx={{ color: "#fff", fontSize: "0.7rem", fontWeight: 500 }}>{isTurbex ? "Turbex Engine v0.1" : "React v18"}</Typography>
       <Typography sx={{ color: "#fff", fontSize: "0.7rem", fontWeight: 500 }}>{language.toUpperCase()}</Typography>
@@ -73,7 +82,7 @@ export default function Counter() {
   );
 }`;
 
-  // Aapka naya Turbex Code (Syntax errors fixed)
+  // Aapka naya Turbex Code
   const tbxCode = `va useState(count, setCount, 0, va wfn = count +1);
 va Counter = () => {
   return (

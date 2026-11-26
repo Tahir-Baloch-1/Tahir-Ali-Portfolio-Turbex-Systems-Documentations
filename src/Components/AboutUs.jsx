@@ -145,14 +145,15 @@ export default function AboutSection() {
       <Stack
         direction={{ xs: "column", md: "row" }}
         spacing={{ xs: 6, md: 7 }}
-        alignItems="center"
-        justifyContent="space-between"
+        // FIX: alignItems aur justifyContent ko sx ke andar dala
         sx={{
           maxWidth: "1220px",
           width: "100%",
           mx: "auto",
           position: "relative",
           zIndex: 2,
+          alignItems: "center",
+          justifyContent: "space-between",
         }}
       >
         {/* Left Side: Photo with Surrounding Moving Nodes + Pointer Icons */}
@@ -342,7 +343,7 @@ export default function AboutSection() {
               bgcolor: activePoint
                 ? "rgba(56, 189, 248, 0.07)"
                 : "rgba(56, 189, 248, 0.02)",
-              border: "1px solid",
+              border: "1px solid", // Complete border style
               borderColor: activePoint
                 ? "rgba(56, 189, 248, 0.55)"
                 : "rgba(56, 189, 248, 0.18)",
@@ -356,9 +357,12 @@ export default function AboutSection() {
               <>
                 <Stack
                   direction="row"
-                  alignItems="center"
-                  justifyContent="space-between"
-                  sx={{ mb: 0.7 }}
+                  // FIX: alignItems aur justifyContent ko sx ke andar dala
+                  sx={{
+                    mb: 0.7,
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
                 >
                   <Typography
                     sx={{

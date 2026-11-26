@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Aap apni images import karein
 const PROJECTS = [
   {
     id: "01",
@@ -57,7 +56,6 @@ const PROJECTS = [
   },
 ];
 
-// Modal ke liye style
 const modalStyle = {
   position: "absolute",
   top: "50%",
@@ -79,7 +77,6 @@ export default function ProjectSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header Animation
       gsap.from(".project-header", {
         y: 30,
         opacity: 0,
@@ -92,7 +89,6 @@ export default function ProjectSection() {
         },
       });
 
-      // Folders Entrance
       folderRefs.current.forEach((folder, idx) => {
         if (!folder) return;
         gsap.from(folder, {
@@ -112,7 +108,6 @@ export default function ProjectSection() {
     return () => ctx.revert();
   }, []);
 
-  // Hover Effect (Folder khulna)
   const handleMouseEnter = (idx) => {
     gsap.to(folderRefs.current[idx], {
       y: -10,
@@ -123,7 +118,6 @@ export default function ProjectSection() {
       borderColor: PROJECTS[idx].color,
     });
     
-    // Andar ki image ko upar uthana (Folder open effect)
     gsap.to(`.folder-img-${idx}`, {
       y: -20,
       scale: 1.05,
@@ -237,7 +231,8 @@ export default function ProjectSection() {
                   zIndex: 3,
                 }}
               >
-                <Stack direction="row" alignItems="center" gap={1}>
+                {/* FIX: Stack props moved to sx */}
+                <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
                   <Box
                     sx={{
                       width: 8,
@@ -263,7 +258,7 @@ export default function ProjectSection() {
                 </Typography>
               </Box>
 
-              {/* Image Area (Jo hover pe upar uthega) */}
+              {/* Image Area */}
               <Box
                 sx={{
                   flex: 1,
@@ -274,7 +269,6 @@ export default function ProjectSection() {
                   alignItems: "flex-end",
                 }}
               >
-                {/* Background Image */}
                 <Box
                   className={`folder-img-${idx}`}
                   component="img"
@@ -292,7 +286,6 @@ export default function ProjectSection() {
                   }}
                 />
                 
-                {/* Gradient Overlay for Text */}
                 <Box
                   sx={{
                     position: "absolute",
@@ -302,7 +295,6 @@ export default function ProjectSection() {
                   }}
                 />
 
-                {/* Text Content */}
                 <Box sx={{ position: "relative", zIndex: 2, width: "100%" }}>
                   <Typography
                     sx={{
@@ -316,7 +308,8 @@ export default function ProjectSection() {
                     {project.title}
                   </Typography>
                   
-                  <Stack direction="row" spacing={1} flexWrap="wrap" gap={0.5}>
+                  {/* FIX: Stack props moved to sx */}
+                  <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.5 }}>
                     {project.tech.map((t) => (
                       <Typography
                         key={t}
@@ -352,7 +345,6 @@ export default function ProjectSection() {
         <Box sx={modalStyle}>
           {selectedProject && (
             <>
-              {/* Modal Image Header */}
               <Box sx={{ position: "relative", height: { xs: 200, sm: 280 } }}>
                 <Box
                   component="img"
@@ -368,7 +360,6 @@ export default function ProjectSection() {
                   }}
                 />
                 
-                {/* Close Button */}
                 <IconButton
                   onClick={() => setSelectedProject(null)}
                   sx={{
@@ -384,7 +375,6 @@ export default function ProjectSection() {
                   ✕
                 </IconButton>
 
-                {/* Title inside image */}
                 <Box sx={{ position: "absolute", bottom: 16, left: 24, right: 24, zIndex: 5 }}>
                    <Typography sx={{ color: selectedProject.color, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.1em", mb: 0.5 }}>
                       {selectedProject.category} • {selectedProject.year}
@@ -395,7 +385,6 @@ export default function ProjectSection() {
                 </Box>
               </Box>
 
-              {/* Modal Body */}
               <Box sx={{ p: { xs: 3, sm: 4 } }}>
                 <Typography sx={{ color: "#94A3B8", fontSize: "0.95rem", lineHeight: 1.7, mb: 3 }}>
                   {selectedProject.description}
@@ -404,7 +393,9 @@ export default function ProjectSection() {
                 <Typography sx={{ color: "#64748B", fontSize: "0.7rem", letterSpacing: "0.1em", textTransform: "uppercase", mb: 1 }}>
                   Technologies Used
                 </Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap" gap={1} sx={{ mb: 4 }}>
+                
+                {/* FIX: Stack props moved to sx */}
+                <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1, mb: 4 }}>
                   {selectedProject.tech.map((t) => (
                     <Box
                       key={t}

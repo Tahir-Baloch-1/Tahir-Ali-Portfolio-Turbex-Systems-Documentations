@@ -4,7 +4,7 @@ import { Formik, Form, Field } from "formik";
 import * as Yup from "yup";
 import SendIcon from "@mui/icons-material/Send";
 
-// 1. Yup Validation Schema (Same as before)
+// 1. Yup Validation Schema
 const validationSchema = Yup.object({
   name: Yup.string()
     .min(2, "Name must be at least 2 characters")
@@ -36,24 +36,16 @@ const textFieldStyle = {
 };
 
 export default function ContactPage() {
-  // 2. Updated Submit Handler
   const handleSubmit = (values, { setSubmitting, resetForm }) => {
-    // Yahan hum Gmail ka link banayenge
-    // Note: Aapko apna email address 'to' mein daalna hoga jahan aap message receive karna chahte hain.
-    const myEmail = "ta7467892@gmail.com"; // <--- YAHAN APNA EMAIL DAALEIN
+    const myEmail = "ta7467892@gmail.com"; 
     
-    // Subject aur Body ko URL ke liye encode karna zaroori hai (spaces aur special characters ke liye)
     const emailSubject = encodeURIComponent(values.subject);
     const emailBody = encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`);
 
-    // Gmail ka Special Compose URL
-    // isme "to" (kisko bhejna hai), "su" (subject) aur "body" (message) set hota hai
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${myEmail}&su=${emailSubject}&body=${emailBody}`;
 
-    // Nayi window kholna
     window.open(gmailUrl, "_blank");
 
-    // Form ko reset karna aur loading state hatana
     resetForm();
     setSubmitting(false);
   };
@@ -62,7 +54,9 @@ export default function ContactPage() {
     <Box
       sx={{
         bgcolor: "#020911",
-        minHeight: "100vh",
+        // Agar aap isko kisi section mein use karenge to 100vh hata dein, 
+        // abhi ke liye maine isko flex center rakha hai
+        minHeight: "100vh", 
         color: "#F8FAFC",
         display: "flex",
         alignItems: "center",
@@ -106,7 +100,11 @@ export default function ContactPage() {
             {({ isSubmitting, errors, touched }) => (
               <Form>
                 {/* Top Row: 3 Fields Side by Side */}
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={3} sx={{ mb: 3 }}>
+                <Stack 
+                  direction={{ xs: "column", sm: "row" }} 
+                  spacing={3} 
+                  sx={{ mb: 3 }}
+                >
                   <Box sx={{ flex: 1, width: "100%" }}>
                     <Field as={TextField} fullWidth name="name" label="Your Name" variant="outlined" error={touched.name && Boolean(errors.name)} helperText={touched.name && errors.name} sx={textFieldStyle} />
                   </Box>

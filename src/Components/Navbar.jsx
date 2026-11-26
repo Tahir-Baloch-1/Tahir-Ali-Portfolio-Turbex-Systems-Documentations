@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 const NAV_LINKS = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
-  { label: "Skills", id: "skills"},
+  { label: "Skills", id: "skills" },
   { label: "Project", id: "project" },
   { label: "Library", id: "library" },
   { label: "Contact", id: "contact" },
@@ -51,8 +51,7 @@ const Navbar = () => {
     <Stack
       component="header"
       direction="row"
-      alignItems="center"
-      justifyContent="space-between"
+      // FIX 1: alignItems aur justifyContent ko sx ke andar dala
       sx={{
         width: "100%",
         px: { xs: 3, md: 10 },
@@ -63,6 +62,8 @@ const Navbar = () => {
         position: "sticky",
         top: 0,
         zIndex: 20,
+        alignItems: "center",
+        justifyContent: "space-between",
       }}
     >
       <Typography
@@ -94,7 +95,12 @@ const Navbar = () => {
 
       <Box sx={{ flexGrow: 1 }} />
 
-      <Stack direction="row" spacing={3.5} alignItems="center">
+      <Stack 
+        direction="row" 
+        spacing={3.5} 
+        // FIX 2: yahan bhi alignItems ko sx ke andar dala
+        sx={{ alignItems: "center" }}
+      >
         {NAV_LINKS.map((item) => {
           const isActive = activeSection === item.id;
 

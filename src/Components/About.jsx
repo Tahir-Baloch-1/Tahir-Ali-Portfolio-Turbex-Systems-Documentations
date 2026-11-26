@@ -1,5 +1,5 @@
 import React from 'react'
-import AboutSection from './AboutUs'
+import AboutSection from './AboutUs.jsx'
 
 const About = () => {
   return (

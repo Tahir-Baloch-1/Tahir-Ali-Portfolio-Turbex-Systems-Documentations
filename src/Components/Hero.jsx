@@ -200,9 +200,12 @@ export default function HeroBanner() {
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={2}
-          justifyContent="center"
           className="hero-animate"
-          sx={{ mt: 4.5 }}
+          // FIX: justifyContent ko sx ke andar dala
+          sx={{ 
+            mt: 4.5, 
+            justifyContent: "center" 
+          }}
         >
           <Button
             component={Link}
